@@ -1,0 +1,43 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "pagination": {
+      "page": "Page {{ page }}"
+    }
+  },
+  "header": {
+    "home": "Home",
+    "navigation": "Primary",
+    "catalogue": "Catalogue",
+    "cart": "Cart"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "vendor": "Vendor",
+    "quantity": "Quantity",
+    "variant": "Variant",
+    "unavailable": "Unavailable"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "checkout": "Checkout",
+    "update": "Update cart",
+    "remove": "Remove"
+  },
+  "search": {
+    "title": "Search",
+    "submit": "Search",
+    "placeholder": "Search products",
+    "no_results": "No products matched that search."
+  },
+  "password": {
+    "title": "This store is password protected",
+    "label": "Password",
+    "submit": "Enter"
+  },
+  "demo": {
+    "label": "Demonstration data"
+  }
+}

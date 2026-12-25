@@ -1,0 +1,20 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ gift_card.balance | money }} gift card</title>
+    {{ content_for_header }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body>
+    <main class="page-width main-page">
+      <h1>{{ shop.name | escape }}</h1>
+      <p>{{ gift_card.balance | money }}</p>
+      {%- if gift_card.enabled -%}
+        <p>{{ gift_card.code | escape }}</p>
+      {%- endif -%}
+    </main>
+  </body>
+</html>

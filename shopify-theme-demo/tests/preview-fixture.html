@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Postcode and recommendations fixture</title>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/postcode-availability.js" defer></script>
+    <script src="../assets/product-recommendations.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    <main id="MainContent" class="main">
+      <section
+        class="page-width postcode-availability"
+        data-postcode-availability
+        data-empty-message="Enter a Finnish postal code."
+        data-invalid-message="Enter a 5-digit Finnish postal code."
+        data-missing-config-message="No regional rules are configured for this section."
+        data-unmatched-message="No demonstration service is configured for this postal code."
+        data-unavailable-message="Demonstration services are not available for this postal code."
+        data-available-message="Demonstration options for this postal code:"
+        data-option-available-label="Available in this demonstration"
+        data-option-unavailable-label="Not available in this demonstration"
+        data-price-prefix="Indicative demo price €"
+      >
+        <p class="badge">Demonstration data</p>
+        <h2 id="PostcodeHeading">Check delivery and installation availability</h2>
+        <p class="muted">
+          Prices and availability shown here are simulated demonstration data.
+        </p>
+        <form class="postcode-form" data-postcode-form novalidate aria-labelledby="PostcodeHeading">
+          <div class="postcode-form__row">
+            <div class="field">
+              <label for="PostcodeInput">Finnish postal code</label>
+              <input
+                id="PostcodeInput"
+                data-postcode-input
+                type="text"
+                name="postal_code"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                maxlength="5"
+                aria-describedby="PostcodeStatus"
+              >
+            </div>
+            <button type="submit">Check availability</button>
+          </div>
+        </form>
+        <p id="PostcodeStatus" class="status" data-postcode-status role="status" aria-live="polite"></p>
+        <ul class="option-list" data-postcode-results hidden></ul>
+        <script type="application/json" data-postcode-rules>
+          [
+            {"name":"Helsinki parcel locker","matchType":"prefix","prefix":"00","available":true,"price":"5.90","description":"Simulated locker delivery for Helsinki postal codes."},
+            {"name":"Helsinki installation","matchType":"prefix","prefix":"00","available":true,"price":"49.00","description":"Simulated installation visit for Helsinki postal codes."},
+            {"name":"Helsinki centre installation","matchType":"prefix","prefix":"001","available":true,"price":"39.00","description":"More specific overlapping rule for postal codes starting with 001."},
+            {"name":"Åland installation","matchType":"prefix","prefix":"22","available":false,"price":"","description":"Simulated unavailable installation coverage for Åland postal codes."},
+            {"name":"Finland parcel locker","matchType":"range","rangeStart":"00000","rangeEnd":"99999","available":true,"price":"5.90","description":"Simulated nationwide locker delivery."},
+            {"name":"Finland installation","matchType":"range","rangeStart":"00000","rangeEnd":"99999","available":false,"price":"","description":"Simulated nationwide installation rule."}
+          ]
+        </script>
+      </section>
+
+      <section
+        class="page-width postcode-availability"
+        data-postcode-availability
+        data-empty-message="Enter a Finnish postal code."
+        data-invalid-message="Enter a 5-digit Finnish postal code."
+        data-missing-config-message="No regional rules are configured for this section."
+        data-unmatched-message="No demonstration service is configured for this postal code."
+        data-unavailable-message="Demonstration services are not available for this postal code."
+        data-available-message="Demonstration options for this postal code:"
+        data-option-available-label="Available in this demonstration"
+        data-option-unavailable-label="Not available in this demonstration"
+        data-price-prefix="Indicative demo price €"
+      >
+        <h2 id="MissingConfigHeading">Missing configuration example</h2>
+        <form class="postcode-form" data-postcode-form novalidate>
+          <label for="MissingConfigInput">Finnish postal code</label>
+          <input id="MissingConfigInput" data-postcode-input type="text" maxlength="5">
+          <button type="submit">Check availability</button>
+        </form>
+        <p data-postcode-status role="status" aria-live="polite"></p>
+        <ul class="option-list" data-postcode-results hidden></ul>
+        <script type="application/json" data-postcode-rules>[]</script>
+      </section>
+
+      <section class="page-width product-recommendations" data-product-recommendations data-source="merchant_selected">
+        <h2>You might also like</h2>
+        <ul class="product-grid" data-recommendations-grid>
+          <li>
+            <article>
+              <a class="product-card" href="#product-a">
+                <h3>Oakwood chew ring</h3>
+                <p class="price">€24.00</p>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article>
+              <a class="product-card" href="#product-b">
+                <h3>Canvas tug rope</h3>
+                <p class="price">€18.00</p>
+              </a>
+            </article>
+          </li>
+        </ul>
+        <div class="empty-state" data-recommendations-empty hidden>
+          <p>No related products are available to show.</p>
+        </div>
+      </section>
+
+      <section class="page-width product-recommendations" data-product-recommendations data-source="merchant_selected">
+        <h2>Recommendations empty state</h2>
+        <ul class="product-grid" data-recommendations-grid hidden></ul>
+        <div class="empty-state" data-recommendations-empty>
+          <p>No related products are available to show.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

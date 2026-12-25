@@ -1,0 +1,29 @@
+<section class="page-width">
+  <h1>{{ section.settings.heading | escape }}</h1>
+  <ul class="product-grid">
+    {%- for collection in collections -%}
+      {%- unless collection.handle == 'frontpage' -%}
+        <li>
+          <a class="product-card" href="{{ collection.url }}">
+            <h2>{{ collection.title | escape }}</h2>
+            <p class="muted">{{ collection.products_count }}</p>
+          </a>
+        </li>
+      {%- endunless -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Collections"
+    }
+  ]
+}
+{% endschema %}

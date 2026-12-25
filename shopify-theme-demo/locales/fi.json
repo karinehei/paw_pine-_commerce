@@ -1,0 +1,43 @@
+{
+  "general": {
+    "skip_to_content": "Siirry sisältöön",
+    "pagination": {
+      "page": "Sivu {{ page }}"
+    }
+  },
+  "header": {
+    "home": "Etusivu",
+    "navigation": "Päävalikko",
+    "catalogue": "Mallisto",
+    "cart": "Ostoskori"
+  },
+  "products": {
+    "add_to_cart": "Lisää ostoskoriin",
+    "sold_out": "Loppuunmyyty",
+    "vendor": "Valmistaja",
+    "quantity": "Määrä",
+    "variant": "Vaihtoehto",
+    "unavailable": "Ei saatavilla"
+  },
+  "cart": {
+    "title": "Ostoskori",
+    "empty": "Ostoskorisi on tyhjä.",
+    "checkout": "Kassalle",
+    "update": "Päivitä ostoskori",
+    "remove": "Poista"
+  },
+  "search": {
+    "title": "Haku",
+    "submit": "Hae",
+    "placeholder": "Hae tuotteita",
+    "no_results": "Haulla ei löytynyt tuotteita."
+  },
+  "password": {
+    "title": "Kauppa on salasanasuojattu",
+    "label": "Salasana",
+    "submit": "Jatka"
+  },
+  "demo": {
+    "label": "Esimerkkidata"
+  }
+}

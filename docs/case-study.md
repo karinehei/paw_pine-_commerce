@@ -147,6 +147,8 @@ For a new small ecommerce company, Online Store 2.0 is often the better first sh
 
 This repository is headless because the brief is also to demonstrate storefront engineering. If the brief were “sell oak bowls next month with the smallest team,” a theme would be the honest recommendation.
 
+The companion Online Store 2.0 theme in `shopify-theme-demo/` demonstrates that native path separately. It does not replace the Next.js storefront. See the README section **Native Shopify Liquid Theme Demo**.
+
 ## When headless becomes justified later
 
 - The customer experience must differ materially from a theme

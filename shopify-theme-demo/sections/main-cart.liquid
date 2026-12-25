@@ -1,0 +1,59 @@
+<section class="page-width main-cart">
+  <h1>{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="empty-state">
+      <p>{{ 'cart.empty' | t }}</p>
+      <p><a href="{{ routes.all_products_collection_url }}">{{ 'header.catalogue' | t }}</a></p>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <table class="cart-lines">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'header.catalogue' | t }}</th>
+            <th scope="col">{{ 'products.quantity' | t }}</th>
+            <th scope="col">{{ 'cart.remove' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                <div class="muted">{{ item.final_line_price | money }}</div>
+              </td>
+              <td>
+                <label class="field__label" for="CartQuantity-{{ item.index | plus: 1 }}">
+                  {{ 'products.quantity' | t }}
+                </label>
+                <input
+                  id="CartQuantity-{{ item.index | plus: 1 }}"
+                  type="number"
+                  name="updates[]"
+                  min="0"
+                  value="{{ item.quantity }}"
+                >
+              </td>
+              <td>
+                <a href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <p class="price">{{ cart.total_price | money }}</p>
+      <p class="stack">
+        <button type="submit" name="update">{{ 'cart.update' | t }}</button>
+        <button type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </p>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

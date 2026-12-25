@@ -1,0 +1,339 @@
+{%- liquid
+  assign heading = section.settings.heading
+  assign intro = section.settings.intro
+  assign disclaimer = section.settings.disclaimer
+-%}
+
+<section
+  class="page-width postcode-availability"
+  data-postcode-availability
+  data-empty-message="{{ section.settings.empty_message | escape }}"
+  data-invalid-message="{{ section.settings.invalid_message | escape }}"
+  data-missing-config-message="{{ section.settings.missing_config_message | escape }}"
+  data-unmatched-message="{{ section.settings.unmatched_message | escape }}"
+  data-unavailable-message="{{ section.settings.unavailable_message | escape }}"
+  data-available-message="{{ section.settings.available_message | escape }}"
+  data-option-available-label="{{ section.settings.option_available_label | escape }}"
+  data-option-unavailable-label="{{ section.settings.option_unavailable_label | escape }}"
+  data-price-prefix="{{ section.settings.price_prefix | escape }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="stack">
+    <p class="badge">{{ 'demo.label' | t }}</p>
+    {%- if heading != blank -%}
+      <h2 id="PostcodeHeading-{{ section.id }}">{{ heading | escape }}</h2>
+    {%- endif -%}
+    {%- if intro != blank -%}
+      <p>{{ intro | escape }}</p>
+    {%- endif -%}
+    {%- if disclaimer != blank -%}
+      <p class="muted">{{ disclaimer | escape }}</p>
+    {%- endif -%}
+
+    <form
+      class="postcode-form"
+      data-postcode-form
+      novalidate
+      aria-labelledby="PostcodeHeading-{{ section.id }}"
+    >
+      <div class="postcode-form__row">
+        <div class="field">
+          <label for="PostcodeInput-{{ section.id }}">{{ section.settings.input_label | escape }}</label>
+          <input
+            id="PostcodeInput-{{ section.id }}"
+            data-postcode-input
+            type="text"
+            name="postal_code"
+            inputmode="numeric"
+            autocomplete="postal-code"
+            maxlength="5"
+            pattern="[0-9]{5}"
+            placeholder="{{ section.settings.input_placeholder | escape }}"
+            aria-describedby="PostcodeHelp-{{ section.id }} PostcodeStatus-{{ section.id }}"
+          >
+        </div>
+        <button type="submit">{{ section.settings.button_label | escape }}</button>
+      </div>
+      <p id="PostcodeHelp-{{ section.id }}" class="muted">
+        {{ section.settings.help_text | escape }}
+      </p>
+    </form>
+
+    <p
+      id="PostcodeStatus-{{ section.id }}"
+      class="status"
+      data-postcode-status
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <ul class="option-list" data-postcode-results hidden></ul>
+
+    {%- if section.blocks.size > 0 -%}
+      <details class="configured-rules">
+        <summary>{{ section.settings.configured_rules_label | escape }}</summary>
+        <ul class="option-list">
+          {%- for block in section.blocks -%}
+            <li class="option-card" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.name | escape }}</strong>
+              <p>
+                {%- if block.settings.match_type == 'range' -%}
+                  {{ block.settings.postal_range_start | escape }}–{{ block.settings.postal_range_end | escape }}
+                {%- else -%}
+                  {{ section.settings.prefix_label | escape }} {{ block.settings.postal_prefix | escape }}
+                {%- endif -%}
+              </p>
+              <p>
+                {%- if block.settings.available -%}
+                  {{ section.settings.option_available_label | escape }}
+                {%- else -%}
+                  {{ section.settings.option_unavailable_label | escape }}
+                {%- endif -%}
+              </p>
+              {%- if block.settings.indicative_price != blank -%}
+                <p>{{ section.settings.price_prefix | escape }} {{ block.settings.indicative_price | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="muted">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    {%- else -%}
+      <p class="empty-state">{{ section.settings.missing_config_message | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-postcode-rules>
+    [
+      {%- for block in section.blocks -%}
+        {
+          "id": {{ block.id | json }},
+          "name": {{ block.settings.name | json }},
+          "matchType": {{ block.settings.match_type | json }},
+          "prefix": {{ block.settings.postal_prefix | json }},
+          "rangeStart": {{ block.settings.postal_range_start | json }},
+          "rangeEnd": {{ block.settings.postal_range_end | json }},
+          "available": {{ block.settings.available | json }},
+          "price": {{ block.settings.indicative_price | json }},
+          "description": {{ block.settings.description | json }}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+  <script src="{{ 'postcode-availability.js' | asset_url }}" defer></script>
+</section>
+
+{% schema %}
+{
+  "name": "Postcode availability",
+  "tag": "section",
+  "class": "section-postcode-availability",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Check delivery and installation availability"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Enter a Finnish postal code to see demonstration delivery and installation options for this product."
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer",
+      "label": "Demonstration disclaimer",
+      "default": "Prices and availability shown here are simulated demonstration data. They are not live Posti, Matkahuolto, or installer quotes. Shopify Checkout confirms real shipping."
+    },
+    {
+      "type": "text",
+      "id": "input_label",
+      "label": "Postal code label",
+      "default": "Finnish postal code"
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Postal code placeholder",
+      "default": "00100"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Help text",
+      "default": "Use five digits, for example 00100. The code is checked in this browser only and is not stored."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Check availability"
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Empty input message",
+      "default": "Enter a Finnish postal code."
+    },
+    {
+      "type": "text",
+      "id": "invalid_message",
+      "label": "Invalid postal code message",
+      "default": "Enter a 5-digit Finnish postal code."
+    },
+    {
+      "type": "text",
+      "id": "missing_config_message",
+      "label": "Missing configuration message",
+      "default": "No regional rules are configured for this section."
+    },
+    {
+      "type": "text",
+      "id": "unmatched_message",
+      "label": "No matching region message",
+      "default": "No demonstration service is configured for this postal code."
+    },
+    {
+      "type": "text",
+      "id": "unavailable_message",
+      "label": "Unavailable region message",
+      "default": "Demonstration services are not available for this postal code."
+    },
+    {
+      "type": "text",
+      "id": "available_message",
+      "label": "Available region message",
+      "default": "Demonstration options for this postal code:"
+    },
+    {
+      "type": "text",
+      "id": "option_available_label",
+      "label": "Available option label",
+      "default": "Available in this demonstration"
+    },
+    {
+      "type": "text",
+      "id": "option_unavailable_label",
+      "label": "Unavailable option label",
+      "default": "Not available in this demonstration"
+    },
+    {
+      "type": "text",
+      "id": "price_prefix",
+      "label": "Price prefix",
+      "default": "Indicative demo price €"
+    },
+    {
+      "type": "text",
+      "id": "prefix_label",
+      "label": "Prefix label",
+      "default": "Postal prefix"
+    },
+    {
+      "type": "text",
+      "id": "configured_rules_label",
+      "label": "Configured rules summary",
+      "default": "View configured demonstration regions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "region_rule",
+      "name": "Region rule",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Region or service name",
+          "default": "Parcel locker"
+        },
+        {
+          "type": "select",
+          "id": "match_type",
+          "label": "Match type",
+          "options": [
+            { "value": "prefix", "label": "Postal code prefix" },
+            { "value": "range", "label": "Postal code range" }
+          ],
+          "default": "prefix"
+        },
+        {
+          "type": "text",
+          "id": "postal_prefix",
+          "label": "Postal code prefix",
+          "info": "One to five digits. A 5-digit prefix is an exact match.",
+          "default": "00"
+        },
+        {
+          "type": "text",
+          "id": "postal_range_start",
+          "label": "Range start",
+          "info": "Five-digit inclusive start. Used when match type is range.",
+          "default": "00100"
+        },
+        {
+          "type": "text",
+          "id": "postal_range_end",
+          "label": "Range end",
+          "info": "Five-digit inclusive end. Used when match type is range.",
+          "default": "00990"
+        },
+        {
+          "type": "checkbox",
+          "id": "available",
+          "label": "Service available",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "indicative_price",
+          "label": "Optional indicative price",
+          "info": "Demonstration amount only, for example 5.90"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Customer-facing description",
+          "default": "Simulated regional service for this demonstration."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Postcode availability",
+      "blocks": [
+        {
+          "type": "region_rule",
+          "settings": {
+            "name": "Helsinki parcel locker",
+            "match_type": "prefix",
+            "postal_prefix": "00",
+            "available": true,
+            "indicative_price": "5.90",
+            "description": "Simulated locker delivery for Helsinki postal codes."
+          }
+        },
+        {
+          "type": "region_rule",
+          "settings": {
+            "name": "Helsinki installation",
+            "match_type": "prefix",
+            "postal_prefix": "00",
+            "available": true,
+            "indicative_price": "49.00",
+            "description": "Simulated installation visit for Helsinki postal codes."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

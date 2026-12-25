@@ -1,0 +1,11 @@
+<article class="page-width main-page">
+  <h1>{{ article.title | escape }}</h1>
+  <div>{{ article.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

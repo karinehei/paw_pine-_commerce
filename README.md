@@ -206,6 +206,73 @@ The storefront is meant to stay on **free** hosting and logging. There is no pai
 
 Longer write-up: [docs/performance.md](docs/performance.md).
 
+## Native Shopify Liquid Theme Demo
+
+The public Vercel site remains the Next.js headless storefront. This repository also contains an independent Online Store 2.0 companion theme in [`shopify-theme-demo/`](shopify-theme-demo/). The two implementations share a business problem — Finnish postal-code service availability, product-page merchandising, and merchant configuration — and show both Shopify architectures.
+
+### Why both architectures
+
+Headless Next.js demonstrates Storefront GraphQL, custom routing, SEO, analytics, and tests. A native Liquid theme demonstrates Shopify’s hosted Online Store: JSON templates, sections, schema settings, Liquid objects, and theme-editor configuration. A small merchant often starts with a theme. This portfolio keeps the live headless shop unchanged and adds the theme as a separate technical demonstration.
+
+| Concern | Headless Next.js storefront | Native Liquid theme demo |
+| --- | --- | --- |
+| Rendering | React Server Components on Vercel | Shopify-hosted Liquid |
+| Catalogue access | Storefront GraphQL | Liquid `product`, `collection`, and recommendation objects |
+| Merchant editing | Code and environment | Theme editor sections, blocks, and settings |
+| Checkout | Shopify-hosted checkout via cart `checkoutUrl` | Shopify cart and checkout in the Online Store |
+| Deploy | Vercel | Development theme preview with Shopify CLI |
+
+### Implemented Liquid functionality
+
+- Product page using native product objects, media, price, variants, and `{% form 'product' %}`
+- [`sections/postcode-availability.liquid`](shopify-theme-demo/sections/postcode-availability.liquid): Finnish postal-code input, validation, regional rules, indicative demo prices, and labelled demonstration data
+- [`sections/product-recommendations.liquid`](shopify-theme-demo/sections/product-recommendations.liquid): product cards, Shopify related or complementary recommendations, merchant-selected products, and empty states
+- Reusable [`snippets/product-card.liquid`](shopify-theme-demo/snippets/product-card.liquid)
+- Keyboard-accessible forms, visible focus, status messages, and responsive product grids
+
+Postal codes are evaluated in the browser only. The theme does not store them.
+
+### Merchant configuration options
+
+In the theme editor, the postcode section accepts region-rule blocks with:
+
+- Region or service name
+- Postal-code prefix or inclusive range
+- Service availability
+- Optional indicative price
+- Customer-facing description
+
+Section settings also control headings, validation messages, and the demonstration disclaimer.
+
+**Rule precedence.** Invalid or empty input is rejected first. Matching rules are scored by specificity: a 5-digit prefix or a one-code range is most specific, then longer prefixes, then narrower ranges. Only the highest-scoring matches are shown, in block order. A more specific unavailable rule overrides a broader available rule. If no usable blocks exist, the section shows the missing-configuration message.
+
+Recommendations can use Shopify related products, Shopify complementary products, or a merchant-selected product list.
+
+### Preview and test the theme
+
+Use a development theme only. Do not publish this theme or overwrite a live theme.
+
+```bash
+npm run theme:test
+npm run theme:check
+cd shopify-theme-demo
+npx --yes @shopify/cli theme dev --store paw-pine-commerce-dev.myshopify.com
+```
+
+Open a product page in the CLI preview. Development stores keep the Online Store password from **Preferences**. Theme CLI login stays on your machine; do not commit tokens or the storefront password.
+
+Suggested checks: `00200` (Helsinki options), `00100` (more specific overlapping rule), `22100` (unavailable Åland installation), `33100` (nationwide fallback), `0010` (invalid), and an empty submit.
+
+### Current limitations and simulated functionality
+
+- The companion theme is a focused demonstration, not a second full shop
+- Delivery, installation coverage, and indicative prices are simulated demonstration data
+- No Posti, Matkahuolto, or installer API is called
+- Complementary recommendations appear only when Shopify Search & Discovery (or equivalent merchant setup) provides them
+- The Vercel deployment continues to serve the Next.js storefront only
+
+Marketplace adaptation notes, without claiming a Webkul integration: [docs/liquid-postcode-marketplace.md](docs/liquid-postcode-marketplace.md). Theme preview notes: [shopify-theme-demo/README.md](shopify-theme-demo/README.md).
+
 ## Further reading
 
 - [Case study](docs/case-study.md)
@@ -219,6 +286,8 @@ Longer write-up: [docs/performance.md](docs/performance.md).
 - [Security notes](docs/security.md)
 - [Interview answers](docs/interview-notes.md)
 - [Future: shipping adapters and AI search](docs/future-architecture.md)
+- [Liquid theme demo](shopify-theme-demo/README.md)
+- [Postal-code availability for a marketplace sketch](docs/liquid-postcode-marketplace.md)
 
 ## License
 

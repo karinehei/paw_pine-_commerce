@@ -1,0 +1,36 @@
+{%- liquid
+  assign card_product = product
+  assign card_image = card_product.featured_image
+  assign card_alt = card_image.alt | default: card_product.title
+-%}
+
+<article>
+  <a class="product-card" href="{{ card_product.url }}">
+    <div class="product-card__media">
+      {%- if card_image -%}
+        {{
+          card_image
+          | image_url: width: 720
+          | image_tag:
+            loading: 'lazy',
+            widths: '360, 540, 720',
+            sizes: '(min-width: 1024px) 22vw, (min-width: 720px) 45vw, 90vw',
+            alt: card_alt
+        }}
+      {%- else -%}
+        <div class="empty-state">{{ 'products.unavailable' | t }}</div>
+      {%- endif -%}
+    </div>
+    <h3>{{ card_product.title | escape }}</h3>
+    <p class="price">
+      {%- if card_product.price_varies -%}
+        {{ card_product.price_min | money }}
+      {%- else -%}
+        {{ card_product.price | money }}
+      {%- endif -%}
+    </p>
+    {%- unless card_product.available -%}
+      <p class="muted">{{ 'products.sold_out' | t }}</p>
+    {%- endunless -%}
+  </a>
+</article>

@@ -15,7 +15,9 @@
     "test:e2e": "playwright test",
     "seed:shopify": "npx --yes tsx --tsconfig tsconfig.json scripts/seed-shopify.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "theme:check": "npx --yes @shopify/cli theme check --path shopify-theme-demo",
+    "theme:test": "node --test shopify-theme-demo/tests/postcode-availability.test.mjs shopify-theme-demo/tests/recommendations.test.mjs"
   },
   "dependencies": {
     "next": "16.3.4",

@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="page-width site-footer__inner">
+    <p>
+      {{ settings.brand_name | default: shop.name | escape }}
+      · Native Shopify Liquid theme demo
+    </p>
+    <p>
+      Public storefront:
+      <a href="https://paw-pine-commerce.vercel.app/fi">paw-pine-commerce.vercel.app</a>
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

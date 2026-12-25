@@ -1,0 +1,111 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_vendor": true
+      }
+    },
+    "postcode": {
+      "type": "postcode-availability",
+      "blocks": {
+        "helsinki_locker": {
+          "type": "region_rule",
+          "settings": {
+            "name": "Helsinki parcel locker",
+            "match_type": "prefix",
+            "postal_prefix": "00",
+            "postal_range_start": "00100",
+            "postal_range_end": "00990",
+            "available": true,
+            "indicative_price": "5.90",
+            "description": "Simulated locker delivery for Helsinki postal codes."
+          }
+        },
+        "helsinki_install": {
+          "type": "region_rule",
+          "settings": {
+            "name": "Helsinki installation",
+            "match_type": "prefix",
+            "postal_prefix": "00",
+            "postal_range_start": "00100",
+            "postal_range_end": "00990",
+            "available": true,
+            "indicative_price": "49.00",
+            "description": "Simulated installation visit for Helsinki postal codes."
+          }
+        },
+        "helsinki_centre_install": {
+          "type": "region_rule",
+          "settings": {
+            "name": "Helsinki centre installation",
+            "match_type": "prefix",
+            "postal_prefix": "001",
+            "postal_range_start": "00100",
+            "postal_range_end": "00190",
+            "available": true,
+            "indicative_price": "39.00",
+            "description": "More specific overlapping rule for postal codes starting with 001."
+          }
+        },
+        "aland_install": {
+          "type": "region_rule",
+          "settings": {
+            "name": "Åland installation",
+            "match_type": "prefix",
+            "postal_prefix": "22",
+            "postal_range_start": "22000",
+            "postal_range_end": "22999",
+            "available": false,
+            "indicative_price": "",
+            "description": "Simulated unavailable installation coverage for Åland postal codes."
+          }
+        },
+        "finland_locker": {
+          "type": "region_rule",
+          "settings": {
+            "name": "Finland parcel locker",
+            "match_type": "range",
+            "postal_prefix": "",
+            "postal_range_start": "00000",
+            "postal_range_end": "99999",
+            "available": true,
+            "indicative_price": "5.90",
+            "description": "Simulated nationwide locker delivery used when no more specific prefix matches."
+          }
+        },
+        "finland_install": {
+          "type": "region_rule",
+          "settings": {
+            "name": "Finland installation",
+            "match_type": "range",
+            "postal_prefix": "",
+            "postal_range_start": "00000",
+            "postal_range_end": "99999",
+            "available": false,
+            "indicative_price": "",
+            "description": "Simulated nationwide installation rule. More specific regional rules override this range."
+          }
+        }
+      },
+      "block_order": [
+        "helsinki_locker",
+        "helsinki_install",
+        "helsinki_centre_install",
+        "aland_install",
+        "finland_locker",
+        "finland_install"
+      ],
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You might also like",
+        "source": "shopify_related",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["main", "postcode", "recommendations"]
+}

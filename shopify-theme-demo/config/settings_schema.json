@@ -1,0 +1,27 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Paw & Pine Liquid Demo",
+    "theme_author": "Karine Heinonen",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/karinehei/paw_pine-_commerce",
+    "theme_support_url": "https://github.com/karinehei/paw_pine-_commerce"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Paw & Pine"
+      },
+      {
+        "type": "textarea",
+        "id": "demo_banner",
+        "label": "Demo banner",
+        "default": "Native Shopify Liquid theme demo. Catalogue data comes from this Shopify store. Delivery and installation availability is simulated demonstration data."
+      }
+    ]
+  }
+]

@@ -1,0 +1,96 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_image = current_variant.featured_image | default: product.featured_image
+  assign featured_alt = featured_image.alt | default: product.title
+-%}
+
+<section class="page-width product-layout">
+  <div class="product-layout__media">
+    {%- if featured_image -%}
+      {{
+        featured_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: 'eager',
+          widths: '600, 900, 1200',
+          sizes: '(min-width: 720px) 45vw, 90vw',
+          alt: featured_alt
+      }}
+    {%- else -%}
+      <div class="empty-state">{{ 'products.unavailable' | t }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="stack">
+    {%- if section.settings.show_vendor and product.vendor != blank -%}
+      <p class="muted">{{ 'products.vendor' | t }}: {{ product.vendor | escape }}</p>
+    {%- endif -%}
+    <h1>{{ product.title | escape }}</h1>
+    <p class="price">
+      {%- if product.price_varies -%}
+        {{ product.price_min | money }}
+      {%- else -%}
+        {{ current_variant.price | money }}
+      {%- endif -%}
+    </p>
+    {%- if product.description != blank -%}
+      <div>{{ product.description }}</div>
+    {%- endif -%}
+
+    {% form 'product', product, class: 'stack' %}
+      {%- unless product.has_only_default_variant -%}
+        <div class="field">
+          <label for="ProductSelect-{{ section.id }}">{{ 'products.variant' | t }}</label>
+          <select id="ProductSelect-{{ section.id }}" name="id">
+            {%- for variant in product.variants -%}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == current_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.title | escape }} — {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {%- endunless -%}
+
+      <div class="field">
+        <label for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+        <input
+          id="Quantity-{{ section.id }}"
+          type="number"
+          name="quantity"
+          min="1"
+          value="1"
+        >
+      </div>
+
+      <button type="submit" {% unless current_variant.available %}disabled{% endunless %}>
+        {%- if current_variant.available -%}
+          {{ 'products.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
