@@ -2,9 +2,18 @@
 
 Independent Shopify Online Store 2.0 companion theme for the Paw & Pine Commerce portfolio. It does not replace the Next.js storefront.
 
+## Two portfolio versions
+
+- Headless shop: [https://paw-pine-commerce.vercel.app/fi](https://paw-pine-commerce.vercel.app/fi)
+- Liquid theme store: [https://paw-pine-commerce-dev.myshopify.com/](https://paw-pine-commerce-dev.myshopify.com/)
+
+The Shopify store is password protected. Use the storefront password from **Online Store → Preferences**. Do not commit that password.
+
+If this theme is still a draft named **shopify-theme-demo**, preview it from **Online Store → Themes**. Publishing it changes only the Shopify storefront.
+
 ## Preview with Shopify CLI
 
-Use a **development theme** only. Do not publish this theme, overwrite a live theme, or change store settings unless you explicitly intend to.
+Use a development theme or unpublished draft unless you explicitly want this theme live on the Shopify store. Publishing does not replace the Vercel shop.
 
 From the repository root:
 

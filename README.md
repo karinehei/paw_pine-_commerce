@@ -1,14 +1,21 @@
 # Paw & Pine Commerce
 
-A production-oriented headless Shopify ecommerce portfolio built with Next.js and TypeScript.
+A production-oriented Shopify ecommerce portfolio with two storefronts: a headless Next.js shop and a native Liquid theme demo.
 
 **Portfolio architecture: approximately €0 operating cost.**
 
 A live commercial shop would require a **paid Shopify plan** and potentially paid carrier, email, and ads integrations. This public demo does not.
 
-## Live demo
+## Live demos
 
-[paw-pine-commerce.vercel.app](https://paw-pine-commerce.vercel.app/)
+Both versions use the same Shopify development store. They can run at the same time.
+
+| Version | URL | What it shows |
+| --- | --- | --- |
+| Headless Next.js shop | [paw-pine-commerce.vercel.app/fi](https://paw-pine-commerce.vercel.app/fi) | Public storefront. No password. |
+| Native Liquid theme | [paw-pine-commerce-dev.myshopify.com](https://paw-pine-commerce-dev.myshopify.com/) | Shopify Online Store. Development stores always ask for the storefront password from **Online Store → Preferences**. |
+
+The Liquid theme is in [`shopify-theme-demo/`](shopify-theme-demo/). If it is still a draft, open **Online Store → Themes → shopify-theme-demo → Preview**. Publishing that draft changes only the Shopify storefront. It does not replace the Vercel shop. Do not commit the storefront password.
 
 ## Screenshot
 
@@ -24,7 +31,7 @@ The same note is on the in-app [case study](docs/case-study.md) and `/case-study
 
 ## Tech stack
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Shopify Storefront GraphQL · Vitest · Playwright · GitHub Actions · Vercel Hobby
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Shopify Storefront GraphQL · Shopify Online Store 2.0 Liquid · Vitest · Playwright · GitHub Actions · Vercel Hobby
 
 ## Key features
 
@@ -32,6 +39,7 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Shopify Storefront G
 - Real Shopify product catalogue
 - Shopify cart and checkout
 - Custom Next.js storefront
+- Native Shopify Liquid theme demo
 - Technical SEO
 - Typed ecommerce analytics
 - GDPR-aware analytics consent
@@ -208,7 +216,7 @@ Longer write-up: [docs/performance.md](docs/performance.md).
 
 ## Native Shopify Liquid Theme Demo
 
-The public Vercel site remains the Next.js headless storefront. This repository also contains an independent Online Store 2.0 companion theme in [`shopify-theme-demo/`](shopify-theme-demo/). The two implementations share a business problem — Finnish postal-code service availability, product-page merchandising, and merchant configuration — and show both Shopify architectures.
+This repository contains two storefronts for the same catalogue. The public Vercel site remains the Next.js headless shop. The Online Store 2.0 companion theme in [`shopify-theme-demo/`](shopify-theme-demo/) is the native Liquid version. Both can be shown together: Vercel for the headless shop, and the Shopify store or theme preview for Liquid.
 
 ### Why both architectures
 
@@ -220,7 +228,7 @@ Headless Next.js demonstrates Storefront GraphQL, custom routing, SEO, analytics
 | Catalogue access | Storefront GraphQL | Liquid `product`, `collection`, and recommendation objects |
 | Merchant editing | Code and environment | Theme editor sections, blocks, and settings |
 | Checkout | Shopify-hosted checkout via cart `checkoutUrl` | Shopify cart and checkout in the Online Store |
-| Deploy | Vercel | Development theme preview with Shopify CLI |
+| Deploy | Vercel | Shopify Online Store draft, preview, or published theme |
 
 ### Implemented Liquid functionality
 
@@ -250,7 +258,16 @@ Recommendations can use Shopify related products, Shopify complementary products
 
 ### Preview and test the theme
 
-Use a development theme only. Do not publish this theme or overwrite a live theme.
+The theme was uploaded to the development store as the draft **shopify-theme-demo**. Preview does not require publishing.
+
+1. Open [Shopify admin → Themes](https://admin.shopify.com/store/paw-pine-commerce-dev/themes).
+2. On **shopify-theme-demo**, use **Preview**. Do not click **Publish** unless you want the Shopify homepage to show this theme.
+3. Enter the storefront password from **Online Store → Preferences** if asked.
+4. Open a product page.
+
+Publishing the draft changes only [paw-pine-commerce-dev.myshopify.com](https://paw-pine-commerce-dev.myshopify.com/). It does not change [paw-pine-commerce.vercel.app](https://paw-pine-commerce.vercel.app/fi).
+
+Local CLI preview:
 
 ```bash
 npm run theme:test
@@ -259,7 +276,7 @@ cd shopify-theme-demo
 npx --yes @shopify/cli theme dev --store paw-pine-commerce-dev.myshopify.com
 ```
 
-Open a product page in the CLI preview. Development stores keep the Online Store password from **Preferences**. Theme CLI login stays on your machine; do not commit tokens or the storefront password.
+Theme CLI login stays on your machine. Do not commit tokens or the storefront password.
 
 Suggested checks: `00200` (Helsinki options), `00100` (more specific overlapping rule), `22100` (unavailable Åland installation), `33100` (nationwide fallback), `0010` (invalid), and an empty submit.
 
@@ -270,6 +287,7 @@ Suggested checks: `00200` (Helsinki options), `00100` (more specific overlapping
 - No Posti, Matkahuolto, or installer API is called
 - Complementary recommendations appear only when Shopify Search & Discovery (or equivalent merchant setup) provides them
 - The Vercel deployment continues to serve the Next.js storefront only
+- The Shopify development store remains password protected, so the Liquid demo is not as open as the Vercel URL
 
 Marketplace adaptation notes, without claiming a Webkul integration: [docs/liquid-postcode-marketplace.md](docs/liquid-postcode-marketplace.md). Theme preview notes: [shopify-theme-demo/README.md](shopify-theme-demo/README.md).
 
