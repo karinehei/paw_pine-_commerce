@@ -20,9 +20,9 @@
     "theme:test": "node --test shopify-theme-demo/tests/postcode-availability.test.mjs shopify-theme-demo/tests/recommendations.test.mjs"
   },
   "dependencies": {
-    "next": "16.3.4",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
