@@ -15,13 +15,27 @@ Both versions use the same Shopify development store. They can run at the same t
 | Headless Next.js shop | [paw-pine-commerce.vercel.app/fi](https://paw-pine-commerce.vercel.app/fi) | Public storefront. No password. |
 | Native Liquid theme | [paw-pine-commerce-dev.myshopify.com](https://paw-pine-commerce-dev.myshopify.com/) | Shopify Online Store. Development stores always ask for the storefront password from **Online Store → Preferences**. |
 
-The Liquid theme is in [`shopify-theme-demo/`](shopify-theme-demo/). If it is still a draft, open **Online Store → Themes → shopify-theme-demo → Preview**. Publishing that draft changes only the Shopify storefront. It does not replace the Vercel shop. Do not commit the storefront password.
+The Liquid theme is in [`shopify-theme-demo/`](shopify-theme-demo/). Publishing or previewing it changes only the Shopify storefront. It does not replace the Vercel shop. Do not commit the storefront password.
 
-## Screenshot
+Recruiters can inspect both implementations from the screenshots below without logging in.
 
-![Home — 1440px](docs/screenshots/home-1440.png)
+## Screenshots
+
+### Headless Next.js shop
+
+![Headless home — 1440px](docs/screenshots/home-1440.png)
 
 Mobile and tablet: [home-375](docs/screenshots/home-375.png) · [home-768](docs/screenshots/home-768.png) · more in [docs/screenshots](docs/screenshots/)
+
+### Native Liquid theme demo
+
+![Liquid home — 1440px](docs/screenshots/liquid-home-1440.png)
+
+![Liquid product page with postal-code availability and recommendations — 1440px](docs/screenshots/liquid-product-1440.png)
+
+Mobile: [liquid-home-375](docs/screenshots/liquid-home-375.png) · [liquid-product-375](docs/screenshots/liquid-product-375.png)
+
+The product screenshot shows a checked Finnish postal code (`00200`), labelled demonstration delivery options, and Shopify related-product cards. These Online Store products currently have no uploaded images, so the theme shows its empty media state.
 
 ## Editorial imagery
 
@@ -258,14 +272,9 @@ Recommendations can use Shopify related products, Shopify complementary products
 
 ### Preview and test the theme
 
-The theme was uploaded to the development store as the draft **shopify-theme-demo**. Preview does not require publishing.
+The Liquid theme is on the development store as **shopify-theme-demo**. After the storefront password, [paw-pine-commerce-dev.myshopify.com](https://paw-pine-commerce-dev.myshopify.com/) shows this theme. That does not change [paw-pine-commerce.vercel.app](https://paw-pine-commerce.vercel.app/fi).
 
-1. Open [Shopify admin → Themes](https://admin.shopify.com/store/paw-pine-commerce-dev/themes).
-2. On **shopify-theme-demo**, use **Preview**. Do not click **Publish** unless you want the Shopify homepage to show this theme.
-3. Enter the storefront password from **Online Store → Preferences** if asked.
-4. Open a product page.
-
-Publishing the draft changes only [paw-pine-commerce-dev.myshopify.com](https://paw-pine-commerce-dev.myshopify.com/). It does not change [paw-pine-commerce.vercel.app](https://paw-pine-commerce.vercel.app/fi).
+GitHub README screenshots let recruiters inspect the Liquid product page, postal-code check, and recommendations without logging in.
 
 Local CLI preview:
 

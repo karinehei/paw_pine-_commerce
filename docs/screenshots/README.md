@@ -17,3 +17,14 @@ Cookie banner is dismissed. Cart and wishlist are seeded with Oakwood Chew Ring 
 | Cookies    | [cookies-375.png](cookies-375.png)       | [cookies-768.png](cookies-768.png)       | [cookies-1440.png](cookies-1440.png)       |
 | Analytics  | [analytics-375.png](analytics-375.png)   | [analytics-768.png](analytics-768.png)   | [analytics-1440.png](analytics-1440.png)   |
 | Case study | [case-study-375.png](case-study-375.png) | [case-study-768.png](case-study-768.png) | [case-study-1440.png](case-study-1440.png) |
+
+Liquid theme demo, captured from the password-protected development store so the GitHub README can show that implementation without a login:
+
+| | 375px | 1440px |
+| --- | --- | --- |
+| Liquid home | [liquid-home-375.png](liquid-home-375.png) | [liquid-home-1440.png](liquid-home-1440.png) |
+| Liquid product | [liquid-product-375.png](liquid-product-375.png) | [liquid-product-1440.png](liquid-product-1440.png) |
+
+```bash
+node scripts/capture-liquid-screenshots.mjs
+```

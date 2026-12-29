@@ -9,6 +9,8 @@ Independent Shopify Online Store 2.0 companion theme for the Paw & Pine Commerce
 
 The Shopify store is password protected. Use the storefront password from **Online Store → Preferences**. Do not commit that password.
 
+GitHub README screenshots of this theme: [liquid-home-1440](../docs/screenshots/liquid-home-1440.png) · [liquid-product-1440](../docs/screenshots/liquid-product-1440.png).
+
 If this theme is still a draft named **shopify-theme-demo**, preview it from **Online Store → Themes**. Publishing it changes only the Shopify storefront.
 
 ## Preview with Shopify CLI
